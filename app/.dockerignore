@@ -1,0 +1,6 @@
+**
+!pyproject.toml
+!uv.lock
+!main.py
+!llm.py
+!read_key.py

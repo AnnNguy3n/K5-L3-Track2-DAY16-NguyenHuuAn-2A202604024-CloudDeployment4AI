@@ -1,0 +1,13 @@
+[project]
+name = "day16-chatbot"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "langchain>=1,<2",
+    "langchain-anthropic>=1,<2",
+    "langchain-google-genai>=4,<5",
+    "langchain-openai>=1,<2",
+    "langchain-openrouter>=0.1,<1",
+    "uvicorn>=0.34,<1",
+]

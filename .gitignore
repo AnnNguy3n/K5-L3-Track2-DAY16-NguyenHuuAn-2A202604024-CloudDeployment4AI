@@ -1,11 +1,18 @@
-# Terraform local state and backups
-**/.terraform/*
+# Local configuration
+.DS_Store
+.env
+.env.local
+
+# Terraform state, plans and overrides
+.terraform/
+.states/
 *.tfstate
 *.tfstate.*
-crash.log
-crash.*.log
+*.tfplan
 *.tfvars
 *.tfvars.json
+crash.log
+crash.*.log
 override.tf
 override.tf.json
 *_override.tf
@@ -13,10 +20,6 @@ override.tf.json
 .terraformrc
 terraform.rc
 
-# SSH Keys
-lab-key
-lab-key.pub
-
-# Environment Variables
-.env
-.env.local
+# Python local artifacts
+.venv/
+__pycache__/
