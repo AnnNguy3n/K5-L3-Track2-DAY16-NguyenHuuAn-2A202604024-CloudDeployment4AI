@@ -8,15 +8,15 @@
 ## CP0 · Chuẩn bị một lượt chạy
 
 1. Hoàn tất [SETUP.md](SETUP.md), bao gồm key của provider đã chọn và phiên đăng nhập sandbox.
-2. Nếu dùng Terraform, [kết nối với cloud đã chọn](#kết-nối-terraform-với-aws-hoặc-google-cloud) ở dưới. Nếu triển khai bằng CLI, đặt biến theo [hướng dẫn AWS](aws/README.md) hoặc [hướng dẫn Google Cloud](gcp/README.md).
-3. Dùng lệnh của cùng một hàng trong bảng để triển khai và thu hồi. Giữ nguyên tên lab, account hoặc project, Region và thư mục clone trong suốt lượt chạy.
+2. Chọn một cloud và một cách triển khai. Nếu dùng Terraform, [kết nối với cloud đã chọn](#kết-nối-terraform-với-aws-hoặc-google-cloud) ở dưới. Nếu triển khai bằng CLI, đặt biến theo [hướng dẫn AWS](aws/README.md) hoặc [hướng dẫn Google Cloud](gcp/README.md).
+3. Dùng cặp lệnh trên đúng một hàng để triển khai và thu hồi. Giữ nguyên tên lab, account hoặc project, Region và thư mục clone trong suốt lượt chạy.
 
-| Cách chạy | Script | Lệnh deploy | Lệnh dọn |
+| Cloud | Cách triển khai | Lệnh deploy | Lệnh thu hồi |
 | --- | --- | --- | --- |
-| AWS CLI | `./aws/lab.sh` | `deploy v1` | `destroy` |
-| AWS Terraform | `./aws/lab.sh` | `deploy-tf v1` | `destroy-tf` |
-| Google Cloud CLI | `./gcp/lab.sh` | `deploy v1` | `destroy` |
-| Google Cloud Terraform | `./gcp/lab.sh` | `deploy-tf v1` | `destroy-tf` |
+| AWS | Terraform | `./aws/lab.sh deploy-tf v1` | `./aws/lab.sh destroy-tf` |
+| AWS | CLI | `./aws/lab.sh deploy v1` | `./aws/lab.sh destroy` |
+| Google Cloud | Terraform | `./gcp/lab.sh deploy-tf v1` | `./gcp/lab.sh destroy-tf` |
+| Google Cloud | CLI | `./gcp/lab.sh deploy v1` | `./gcp/lab.sh destroy` |
 
 ### Kết nối Terraform với AWS hoặc Google Cloud
 

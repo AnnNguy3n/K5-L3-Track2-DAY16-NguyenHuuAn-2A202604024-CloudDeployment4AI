@@ -3,18 +3,20 @@
 > [!IMPORTANT]
 > **Bắt buộc thu hồi tài nguyên cloud sau khi làm lab, kể cả khi deploy lỗi hoặc dừng giữa chừng.** Tài nguyên đã tạo có thể tiếp tục phát sinh chi phí. Lưu kết quả kiểm tra và log, rồi chạy đúng lệnh bên dưới từ thư mục gốc repo trước khi nộp bài.
 
-| Nhánh đã deploy | Lệnh thu hồi |
-| --- | --- |
-| AWS Terraform | `./aws/lab.sh destroy-tf` |
-| Google Cloud Terraform | `./gcp/lab.sh destroy-tf` |
-| AWS CLI | `./aws/lab.sh destroy` |
-| Google Cloud CLI | `./gcp/lab.sh destroy` |
+**Chọn một cloud và một cách triển khai.** Tra lệnh deploy bạn đã chạy trong bảng, rồi dùng lệnh thu hồi trên cùng hàng. Bước đăng nhập bằng AWS CLI hoặc `gcloud` dùng chung cho cả hai cách.
+
+| Cloud | Cách triển khai | Lệnh đã dùng để deploy | Lệnh thu hồi tương ứng |
+| --- | --- | --- | --- |
+| AWS | Terraform | `./aws/lab.sh deploy-tf v1` | `./aws/lab.sh destroy-tf` |
+| AWS | CLI | `./aws/lab.sh deploy v1` | `./aws/lab.sh destroy` |
+| Google Cloud | Terraform | `./gcp/lab.sh deploy-tf v1` | `./gcp/lab.sh destroy-tf` |
+| Google Cloud | CLI | `./gcp/lab.sh deploy v1` | `./gcp/lab.sh destroy` |
 
 Với Terraform, dùng `destroy-tf` để script chạy `terraform destroy` với đúng state của lượt deploy. Giữ nguyên thư mục clone, `.states/`, `LAB_NAME`, Region và AWS account hoặc Google Cloud project. Chờ dòng `cleanup_ok lab=...` rồi lưu làm bằng chứng. Nếu lệnh báo lỗi, kiểm tra tài nguyên còn lại trong Console và nhờ trợ giảng nếu cần. Nếu tự tạo AWS Secrets Manager secret riêng cho lab, [thu hồi secret đó theo hướng dẫn AWS](aws/README.md#5-dọn-tài-nguyên).
 
 **L3/L4 · Giai đoạn 2 · Track 2**
 
-Dùng chatbot có sẵn để build image, triển khai lên cloud và theo dõi một request thật từ API đến log. AWS là ví dụ chính. Google Cloud là nhánh tự chọn. Mỗi học viên làm một nhánh cloud bằng CLI hoặc Terraform.
+Dùng chatbot có sẵn để build image, triển khai lên cloud và theo dõi một request thật từ API đến log. AWS là ví dụ chính. Google Cloud là lựa chọn thay thế.
 
 ## Mục tiêu học tập
 
@@ -47,7 +49,7 @@ Sau khi lưu kết quả verify và log, chạy lệnh thu hồi.
 ./aws/lab.sh destroy-tf
 ```
 
-| Cloud | Luồng CLI | Terraform tự chọn |
+| Cloud | Triển khai bằng CLI | Triển khai bằng Terraform |
 | --- | --- | --- |
 | **AWS** | [ECR, ECS Fargate và CloudWatch](aws/README.md) | [Terraform AWS](aws/terraform/README.md) |
 | **Google Cloud** | [Artifact Registry, Cloud Run và Cloud Logging](gcp/README.md) | [Terraform Google Cloud](gcp/terraform/README.md) |
