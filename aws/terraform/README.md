@@ -3,20 +3,21 @@
 > [!IMPORTANT]
 > **Sau khi lưu bằng chứng, chạy `./aws/lab.sh destroy-tf` từ gốc repo**, kể cả nếu deploy lỗi hoặc dừng sớm. Script gọi `terraform destroy` với state của lab. Giữ cùng checkout, `.states/`, AWS account, Region và `LAB_NAME` cho đến khi thấy `cleanup_ok lab=...`. Nếu tự tạo AWS Secrets Manager secret riêng cho lab, [thu hồi secret đó](../README.md#5-dọn-tài-nguyên).
 
-Nhánh tự chọn cho cùng chatbot với [hướng dẫn AWS CLI](../README.md). Mở AWS sandbox của nhóm, đăng nhập AWS CLI và chuẩn bị Docker Buildx, Python 3, curl, jq, Terraform 1.9+ và `LLM_API_KEY` trong `.env`. Xem [hướng dẫn đăng nhập có ảnh](../../output/pdf/day16-cloud-console-cli.pdf) nếu cần.
+Chuẩn bị Docker, Terraform, jq và `LLM_API_KEY` theo hướng dẫn setup. [SETUP.md](../../SETUP.md)
 
 ## Chạy trọn lab
 
-Chạy từ thư mục gốc repo. Chọn tên riêng cho nhóm và dùng cùng tên, AWS account, Region khi dọn tài nguyên.
+Đăng nhập bằng AWS CLI, xác minh đúng account và đặt `LAB_NAME`, `AWS_REGION` theo guide. Nếu dùng profile, export `AWS_PROFILE` để Terraform và AWS CLI cùng dùng phiên sandbox. Sau đó chạy từ gốc repo, trong cùng terminal. [Kết nối Terraform với AWS](../../GUIDE.md#aws-identity-center)
 
 ```bash
-aws sts get-caller-identity
-export LAB_NAME="day16-<MA_NHOM>-tf"
-export AWS_REGION=us-east-1
-
 ./aws/lab.sh deploy-tf v1
 ./aws/lab.sh verify
 ./aws/lab.sh logs
+```
+
+Lưu kết quả kiểm tra và log, rồi thu hồi tài nguyên.
+
+```bash
 ./aws/lab.sh destroy-tf
 ```
 

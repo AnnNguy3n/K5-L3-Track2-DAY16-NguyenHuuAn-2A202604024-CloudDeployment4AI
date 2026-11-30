@@ -34,10 +34,11 @@ python3 app/read_key.py .env >/dev/null && printf 'LLM key configured\n'
 
 Giữ `.env` trên máy cá nhân. Script đưa key vào secret runtime dưới tên `LLM_API_KEY`. Các biến shell cùng tên ghi đè cấu hình trong `.env`. Khi nâng cấp một lab đã có tag image từ bản trước, deploy bằng tag mới để build image hỗ trợ các biến này.
 
-## Kiểm tra cloud
+## Đăng nhập cloud
 
-- **AWS:** dùng profile của sandbox và chạy `aws sts get-caller-identity`. Xác nhận account và Region theo lớp rồi chọn [CLI](aws/README.md) hoặc [Terraform](aws/terraform/README.md).
-- **Google Cloud:** chạy `gcloud auth login` và đặt `GCP_PROJECT` theo sandbox. Xác nhận project active, billing và các API theo [CLI](gcp/README.md) hoặc [Terraform](gcp/terraform/README.md).
+AWS CLI hoặc gcloud vẫn cần cho nhánh Terraform. Làm theo [cách kết nối Terraform với phiên cloud](GUIDE.md#kết-nối-terraform-với-aws-hoặc-google-cloud) để kiểm tra danh tính trước khi chạy script.
+
+Nếu chọn triển khai bằng CLI, theo các bước lấy quyền và đặt biến của cloud tương ứng. [AWS CLI](aws/README.md) · [Google Cloud CLI](gcp/README.md)
 
 [Hướng dẫn Console và xác thực CLI có ảnh](output/pdf/day16-cloud-console-cli.pdf)
 

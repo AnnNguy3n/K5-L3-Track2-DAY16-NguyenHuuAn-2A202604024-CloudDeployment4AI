@@ -3,21 +3,21 @@
 > [!IMPORTANT]
 > **Sau khi lưu bằng chứng, chạy `./gcp/lab.sh destroy-tf` từ gốc repo**, kể cả nếu deploy lỗi hoặc dừng sớm. Script gọi `terraform destroy` với state của lab. Giữ cùng checkout, `.states/`, project, Region và `LAB_NAME` cho đến khi thấy `cleanup_ok lab=...`.
 
-Nhánh tự chọn cho cùng chatbot với [hướng dẫn Google Cloud CLI](../README.md). Chuẩn bị project sandbox có billing, gcloud, Docker Buildx, Python 3, jq, Terraform 1.9+ và `LLM_API_KEY` trong `.env`. Xem [hướng dẫn đăng nhập có ảnh](../../output/pdf/day16-cloud-console-cli.pdf) nếu cần.
+Chuẩn bị project sandbox có billing, Docker, Terraform, jq và `LLM_API_KEY` theo hướng dẫn setup. [SETUP.md](../../SETUP.md)
 
 ## Chạy trọn lab
 
-Chạy từ thư mục gốc repo. Chọn tên riêng cho nhóm và dùng cùng tên, project, Region khi dọn tài nguyên.
+Đăng nhập bằng gcloud, xác minh đúng tài khoản và đặt `GCP_PROJECT`, `GCP_REGION`, `LAB_NAME` theo guide. Script tự chuyển access token của phiên đang active cho Terraform. Sau đó chạy từ gốc repo, trong cùng terminal. [Kết nối Terraform với Google Cloud](../../GUIDE.md#google-cloud)
 
 ```bash
-gcloud auth login
-export GCP_PROJECT=PROJECT_ID_DUOC_CAP
-export LAB_NAME="day16-<MA_NHOM>-tf"
-export GCP_REGION=us-central1
-
 ./gcp/lab.sh deploy-tf v1
 ./gcp/lab.sh verify
 ./gcp/lab.sh logs
+```
+
+Lưu kết quả kiểm tra và log, rồi thu hồi tài nguyên.
+
+```bash
 ./gcp/lab.sh destroy-tf
 ```
 

@@ -33,11 +33,9 @@ Dùng chatbot có sẵn để build image, triển khai lên cloud và theo dõi
 
 ## Bắt đầu nhanh
 
-Sau khi đăng nhập AWS sandbox và cấu hình `.env`, thay `<MA_NHOM>` bằng mã riêng được lớp cấp rồi chạy từ gốc repo.
+Ví dụ dùng AWS Terraform. Cấu hình `.env` và [đăng nhập AWS sandbox cho Terraform](GUIDE.md#aws-identity-center) trước, sau đó chạy từ gốc repo trong cùng terminal.
 
 ```bash
-export LAB_NAME="day16-<MA_NHOM>"
-export AWS_REGION=us-east-1
 ./aws/lab.sh deploy-tf v1
 ./aws/lab.sh verify
 ./aws/lab.sh logs

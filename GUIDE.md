@@ -8,8 +8,8 @@
 ## CP0 · Chuẩn bị một lượt chạy
 
 1. Hoàn tất [SETUP.md](SETUP.md), bao gồm key của provider đã chọn và phiên đăng nhập sandbox.
-2. Chọn nhánh và export biến cấu hình trong [hướng dẫn AWS](aws/README.md) hoặc [hướng dẫn Google Cloud](gcp/README.md). Chọn một tên riêng từ mã được lớp cấp. Giữ nguyên tên, account/project, Region và thư mục clone trong suốt lượt chạy.
-3. Chọn lệnh từ bảng. Đọc thêm [Terraform AWS](aws/terraform/README.md) hoặc [Terraform Google Cloud](gcp/terraform/README.md) nếu dùng Terraform.
+2. Nếu dùng Terraform, [kết nối với cloud đã chọn](#kết-nối-terraform-với-aws-hoặc-google-cloud) ở dưới. Nếu triển khai bằng CLI, đặt biến theo [hướng dẫn AWS](aws/README.md) hoặc [hướng dẫn Google Cloud](gcp/README.md).
+3. Dùng lệnh của cùng một hàng trong bảng để triển khai và thu hồi. Giữ nguyên tên lab, account hoặc project, Region và thư mục clone trong suốt lượt chạy.
 
 | Cách chạy | Script | Lệnh deploy | Lệnh dọn |
 | --- | --- | --- | --- |
@@ -17,6 +17,50 @@
 | AWS Terraform | `./aws/lab.sh` | `deploy-tf v1` | `destroy-tf` |
 | Google Cloud CLI | `./gcp/lab.sh` | `deploy v1` | `destroy` |
 | Google Cloud Terraform | `./gcp/lab.sh` | `deploy-tf v1` | `destroy-tf` |
+
+### Kết nối Terraform với AWS hoặc Google Cloud
+
+Terraform quản lý hạ tầng qua provider đã cấu hình trong repo. Với nhánh Terraform của bài này, giữ CLI của cloud đã chọn vì `lab.sh` dùng CLI để xác thực hoặc xác định danh tính, đăng nhập registry, cập nhật giá trị secret và xem log. Học viên chạy `deploy-tf`, `verify`, `logs` và `destroy-tf` bằng script, trong cùng terminal.
+
+Cài Terraform 1.9 trở lên và jq, sau đó kiểm tra hai lệnh sau. Thay `<MA_NHOM>` và các giá trị sandbox trong ví dụ dưới đây bằng thông tin lớp cấp. [Cài Terraform](https://developer.hashicorp.com/terraform/install)
+
+```bash
+terraform version
+jq --version
+```
+
+#### AWS Identity Center
+
+Nếu đây là lần đầu dùng AWS SSO cho sandbox, chạy `aws configure sso --profile day16-sandbox` và chọn đúng account, role theo thông tin lớp cấp. Nếu đã có profile sandbox, dùng tên profile đó ở dòng `export AWS_PROFILE`. [Cấu hình AWS CLI qua IAM Identity Center](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html)
+
+```bash
+export AWS_PROFILE=day16-sandbox
+export AWS_REGION=us-east-1
+export LAB_NAME="day16-<MA_NHOM>-tf"
+aws sso login --profile "$AWS_PROFILE"
+aws sts get-caller-identity
+```
+
+So khớp `Account` và danh tính trong `Arn` với thông tin lớp cấp. AWS CLI và Terraform AWS provider cùng đọc profile qua `AWS_PROFILE`. Khi chuyển sang SSO, dùng terminal mới để tránh các biến credential của phiên cũ ghi đè profile. [Xác thực AWS provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#authentication-and-configuration)
+
+Nếu lớp cấp IAM access key riêng cho sandbox, tạo profile bằng `aws configure --profile day16-sandbox`, export ba biến như trên rồi chạy `aws sts get-caller-identity`. Nếu lớp cấp một phiên tạm thời, nạp cả session token theo hướng dẫn của lớp trước khi xác minh danh tính. Giữ credential trong profile hoặc terminal, và chỉ điền key của model vào `.env`. [Hướng dẫn CLI có ảnh](output/pdf/day16-cloud-console-cli.pdf)
+
+#### Google Cloud
+
+Đăng nhập bằng tài khoản đã được cấp quyền cho project sandbox. Dùng `GCP_PROJECT` để chọn đích triển khai và đối chiếu tài khoản đang active trước khi chạy Terraform.
+
+```bash
+gcloud auth login
+export GCP_PROJECT=PROJECT_ID_DUOC_CAP
+export GCP_REGION=us-central1
+export LAB_NAME="day16-<MA_NHOM>-tf"
+gcloud auth list --filter=status:ACTIVE --format='value(account)'
+gcloud projects describe "$GCP_PROJECT" --format='value(projectId)'
+```
+
+Trong luồng lab, `gcloud auth login` là đủ. Khi chạy `deploy-tf` hoặc `destroy-tf`, script lấy access token tạm thời từ phiên gcloud đang active và truyền vào Google provider qua `GOOGLE_OAUTH_ACCESS_TOKEN`. Terraform nhận project và Region từ `GCP_PROJECT` và `GCP_REGION`. Nếu phiên hết hạn, đăng nhập lại bằng tài khoản đã được cấp quyền rồi chạy lại lệnh của lab. [Access token của gcloud](https://docs.cloud.google.com/sdk/gcloud/reference/auth/print-access-token) · [Xác thực Google provider](https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/provider_reference#authentication-configuration)
+
+Sau khi kiểm tra danh tính, tiếp tục với [Terraform AWS](aws/terraform/README.md) hoặc [Terraform Google Cloud](gcp/terraform/README.md). `deploy-tf` tự chạy `terraform init` và `terraform apply`. `destroy-tf` dùng state của lượt deploy để thu hồi hạ tầng.
 
 ### Chạy local nếu muốn thử key trước
 
