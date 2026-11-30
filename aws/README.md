@@ -1,5 +1,8 @@
 # Hướng dẫn AWS · ECS trên Fargate
 
+> [!IMPORTANT]
+> **Sau khi lưu bằng chứng, chạy `./aws/lab.sh destroy` từ gốc repo**, kể cả nếu deploy lỗi hoặc dừng sớm. Giữ cùng checkout, AWS account, Region và `LAB_NAME`, rồi kiểm tra dòng `cleanup_ok lab=...`. Xem [bước dọn tài nguyên](#5-dọn-tài-nguyên) nếu đã tự tạo Secrets Manager secret cho lab.
+
 [Hướng dẫn Console và xác thực CLI](../output/pdf/day16-cloud-console-cli.pdf) · [Nhánh Terraform tự chọn](terraform/README.md)
 
 Docker image đi vào ECR. ECS chạy một task Fargate trong VPC của lab. Task gửi log sang CloudWatch và gọi provider LLM bằng HTTPS. AWS CloudFormation định nghĩa hạ tầng, còn `aws/lab.sh` điều khiển triển khai bằng AWS CLI.

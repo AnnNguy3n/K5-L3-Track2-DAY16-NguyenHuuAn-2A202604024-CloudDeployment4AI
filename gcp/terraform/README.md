@@ -1,5 +1,8 @@
 # Terraform Google Cloud · Cloud Run
 
+> [!IMPORTANT]
+> **Sau khi lưu bằng chứng, chạy `./gcp/lab.sh destroy-tf` từ gốc repo**, kể cả nếu deploy lỗi hoặc dừng sớm. Script gọi `terraform destroy` với state của lab. Giữ cùng checkout, `.states/`, project, Region và `LAB_NAME` cho đến khi thấy `cleanup_ok lab=...`.
+
 Nhánh tự chọn cho cùng chatbot với [hướng dẫn Google Cloud CLI](../README.md). Chuẩn bị project sandbox có billing, gcloud, Docker Buildx, Python 3, jq, Terraform 1.9+ và `LLM_API_KEY` trong `.env`. Xem [hướng dẫn đăng nhập có ảnh](../../output/pdf/day16-cloud-console-cli.pdf) nếu cần.
 
 ## Chạy trọn lab

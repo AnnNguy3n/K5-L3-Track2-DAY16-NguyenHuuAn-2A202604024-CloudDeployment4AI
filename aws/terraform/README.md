@@ -1,5 +1,8 @@
 # Terraform AWS · ECS trên Fargate
 
+> [!IMPORTANT]
+> **Sau khi lưu bằng chứng, chạy `./aws/lab.sh destroy-tf` từ gốc repo**, kể cả nếu deploy lỗi hoặc dừng sớm. Script gọi `terraform destroy` với state của lab. Giữ cùng checkout, `.states/`, AWS account, Region và `LAB_NAME` cho đến khi thấy `cleanup_ok lab=...`. Nếu tự tạo AWS Secrets Manager secret riêng cho lab, [thu hồi secret đó](../README.md#5-dọn-tài-nguyên).
+
 Nhánh tự chọn cho cùng chatbot với [hướng dẫn AWS CLI](../README.md). Mở AWS sandbox của nhóm, đăng nhập AWS CLI và chuẩn bị Docker Buildx, Python 3, curl, jq, Terraform 1.9+ và `LLM_API_KEY` trong `.env`. Xem [hướng dẫn đăng nhập có ảnh](../../output/pdf/day16-cloud-console-cli.pdf) nếu cần.
 
 ## Chạy trọn lab

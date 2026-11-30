@@ -1,5 +1,8 @@
 # Hướng dẫn thực hành Day 16
 
+> [!IMPORTANT]
+> **Dọn tài nguyên ngay sau khi lưu bằng chứng, kể cả khi deploy lỗi hoặc dừng giữa chừng.** Dùng lệnh đúng nhánh trong bảng CP0, từ cùng thư mục clone và với cùng `LAB_NAME`, Region, account hoặc project. Giữ `.states/` cho đến khi thấy `cleanup_ok lab=...`.
+
 Đi theo CP0–CP4 và giữ bằng chứng của cùng một lượt chạy. Dùng [checklist](CHECKLIST.md) để biết khi nào có thể chuyển bước.
 
 ## CP0 · Chuẩn bị một lượt chạy
@@ -57,7 +60,7 @@ Mô tả ngắn trong báo cáo danh tính triển khai, danh tính runtime, nơ
 
 ## CP4 · Dọn tài nguyên
 
-Giữ kết quả và log trước khi chạy đúng lệnh dọn trong bảng CP0. Lưu một đoạn output xác nhận lệnh hoàn tất hoặc ảnh/lượt kiểm tra sau khi tài nguyên đã được thu hồi.
+Giữ kết quả và log trước khi chạy đúng lệnh dọn trong bảng CP0. Lưu dòng `cleanup_ok lab=...` làm bằng chứng. Nếu chưa thấy dòng này, kiểm tra lỗi và tài nguyên còn lại trong Console trước khi nộp bài.
 
 ```bash
 ./aws/lab.sh destroy-tf

@@ -1,5 +1,8 @@
 # Setup Day 16
 
+> [!IMPORTANT]
+> **Chuẩn bị luôn bước thu hồi tài nguyên.** Từ lúc deploy đến khi dọn xong, giữ cùng thư mục clone, `.states/`, `LAB_NAME`, Region và account hoặc project. Ghi lại [lệnh dọn đúng nhánh](README.md) để chạy sau khi lưu bằng chứng, kể cả nếu deploy lỗi hoặc dừng sớm.
+
 Chạy lệnh từ thư mục gốc của lab. Cần Bash, Docker đang chạy với Buildx, Python 3.9+, curl và CLI của cloud đã chọn. Cài thêm Terraform 1.9+ và jq khi đi theo nhánh Terraform. Dùng sandbox do lớp cấp và đặt `LAB_NAME` từ mã riêng được cấp. Tên bắt đầu bằng `day16-`, tối đa 30 ký tự thường, số hoặc dấu gạch ngang và kết thúc bằng chữ hoặc số. Dùng tên khác cho mỗi nhánh deploy.
 
 ## Chọn provider và model

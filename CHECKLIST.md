@@ -1,5 +1,8 @@
 # Checklist Day 16
 
+> [!IMPORTANT]
+> **Thu hồi tài nguyên là bước bắt buộc, kể cả khi dừng giữa chừng.** Chọn [lệnh cleanup đúng nhánh](README.md) và giữ `.states/` đến khi thấy `cleanup_ok lab=...`.
+
 ## CP0 · Setup
 
 - [ ] Docker và CLI chạy được. Phiên đăng nhập trỏ tới sandbox.
@@ -24,5 +27,5 @@
 ## CP4 · Cleanup và nộp
 
 - [ ] Đã lưu bằng chứng trước khi dọn.
-- [ ] Lệnh dọn đúng nhánh chạy thành công. Đã ghi bằng chứng cho đúng tên lab.
+- [ ] Lệnh dọn đúng nhánh in `cleanup_ok lab=...`. Đã lưu dòng này cho đúng tên lab.
 - [ ] Đã điền báo cáo và kiểm tra bản nộp theo [SUBMISSION.md](SUBMISSION.md). Bằng chứng chỉ chứa dữ liệu mẫu và phần thông tin được phép chia sẻ.

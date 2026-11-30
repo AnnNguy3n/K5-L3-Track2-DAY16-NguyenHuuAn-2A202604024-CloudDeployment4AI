@@ -1,5 +1,8 @@
 # Hướng dẫn Google Cloud · Cloud Run
 
+> [!IMPORTANT]
+> **Sau khi lưu bằng chứng, chạy `./gcp/lab.sh destroy` từ gốc repo**, kể cả nếu deploy lỗi hoặc dừng sớm. Giữ cùng checkout, project, Region và `LAB_NAME`, rồi kiểm tra dòng `cleanup_ok lab=...`.
+
 [Hướng dẫn Console và xác thực CLI](../output/pdf/day16-cloud-console-cli.pdf) · [Nhánh Terraform tự chọn](terraform/README.md)
 
 Nhánh tự chọn dùng cùng Docker image và API với AWS. Artifact Registry giữ image, Cloud Run chạy container và Cloud Logging nhận log. Cloud Run xác thực caller bằng IAM. Service account của ứng dụng là một danh tính riêng.

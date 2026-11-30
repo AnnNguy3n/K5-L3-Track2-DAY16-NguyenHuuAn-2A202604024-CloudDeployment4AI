@@ -1,5 +1,8 @@
 # Nộp bài Day 16
 
+> [!IMPORTANT]
+> **Thu hồi tài nguyên cloud trước khi nộp.** Sau khi lưu kết quả và log, chạy [lệnh destroy đúng nhánh](README.md) và đưa dòng `cleanup_ok lab=...` vào báo cáo.
+
 ## Tệp nộp
 
 Tạo `submission/REPORT.md` từ [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md). Nếu chưa có báo cáo, chạy từ thư mục gốc.
